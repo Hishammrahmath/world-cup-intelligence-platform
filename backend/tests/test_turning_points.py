@@ -1,5 +1,6 @@
 import pandas as pd
 
+from app.services.momentum_engine import calculate_momentum_by_minute
 from app.services.turning_points import find_match_turning_points, find_turning_points
 
 
@@ -82,7 +83,7 @@ def test_find_match_turning_points_returns_list_for_real_match():
     assert isinstance(turning_points, list)
 
 
-def test_scheduled_match_has_no_turning_points():
-    turning_points = find_match_turning_points(104)
+def test_match_without_events_has_no_turning_points():
+    momentum = calculate_momentum_by_minute(pd.DataFrame(), [1, 2])
 
-    assert turning_points == []
+    assert find_turning_points(momentum, pd.DataFrame()) == []

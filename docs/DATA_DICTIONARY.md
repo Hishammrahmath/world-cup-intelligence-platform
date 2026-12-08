@@ -9,7 +9,7 @@ Raw files live in:
 data/raw/
 ```
 
-Phase 1 and Phase 2 use only these files:
+The match dashboard uses these four files:
 
 ```text
 teams.csv
@@ -26,8 +26,8 @@ Do not edit files in `data/raw/` directly. Treat them as source data.
 | --- | ---: | --- |
 | `teams.csv` | 48 | Lists all tournament teams. |
 | `matches.csv` | 104 | Lists all World Cup 2026 matches. |
-| `match_events.csv` | 824 | Lists important in-match events. |
-| `match_team_stats.csv` | 206 | Lists match-level team statistics. |
+| `match_events.csv` | 850 | Lists important in-match events. |
+| `match_team_stats.csv` | 208 | Lists match-level team statistics. |
 
 ## Main Relationships
 
@@ -144,7 +144,7 @@ Notes:
 
 - Events connect to matches using `match_id`.
 - Events connect to teams using `team_id`.
-- Events connect to players using `player_id`, but player details are not part of Phase 1 or Phase 2 yet.
+- Events connect to players using `player_id`; player details come from `squads_and_players.csv`.
 - Match `104` currently has no event rows because it is scheduled.
 
 ## `match_team_stats.csv`
@@ -171,8 +171,21 @@ Usually, a completed match should have two rows: one for each team.
 Notes:
 
 - This file has 206 rows, covering 103 matches with two teams each.
-- Match `104` is scheduled and has no team stat rows yet.
+- All 104 matches are completed and have two team stat rows each.
 - `player_of_the_match` is empty on many rows. This is expected because the value appears only on one row for many matches.
+
+## Tournament, Team, and Player Files
+
+The tournament overview and the team and player comparisons also use:
+
+| File | Rows | Purpose |
+| --- | ---: | --- |
+| `squads_and_players.csv` | 1,248 | Squad list: name, position, club, market value, caps, date of birth. |
+| `player_stats.csv` | 1,248 | Tournament totals per player: matches, minutes, goals, assists, cards, goalkeeper stats. |
+| `tournament_stages.csv` | 7 | Stage names, from Group Stage to Final. |
+| `venues.csv` | 16 | Stadiums. |
+
+`player_stats.player_id` joins to `squads_and_players.player_id`.
 
 ## Known Data Gaps
 
@@ -182,7 +195,8 @@ These are not bugs in our code, but they affect how we should write future code:
 - Scheduled matches may not have team stats yet.
 - Penalty shootout scores are empty unless the match went to penalties.
 - `player_of_the_match` can be empty in `match_team_stats.csv`.
-- Player, venue, referee, and stage details require extra CSV files that are not part of the current phase.
+- `player_stats.csv` has no values for `shots`, `shots_on_target`, or `average_rating`, so the app does not show them.
+- `clean_sheets`, `saves`, and `goals_conceded` are filled only for goalkeepers.
 
 ## Rules For Future Code
 

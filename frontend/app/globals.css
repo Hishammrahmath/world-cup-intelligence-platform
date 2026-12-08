@@ -295,7 +295,722 @@ th {
   color: var(--danger);
 }
 
+/* ---------- Site navigation ---------- */
+
+.siteNav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.siteNavInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--teal);
+}
+
+.siteNav nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.siteNav nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.siteNav nav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.siteNav nav a.active {
+  background: #d9f3ef;
+  color: #0b4f49;
+}
+
+a {
+  color: var(--blue);
+}
+
+/* ---------- Shared building blocks ---------- */
+
+.sectionGap {
+  margin-top: 16px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle svg {
+  align-self: center;
+}
+
+.sectionTitle small,
+.mutedSmall,
+.panelNote {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panelNote {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.block {
+  display: block;
+}
+
+.pushRight {
+  margin-left: auto;
+}
+
+.subTitle {
+  margin-top: 20px;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.statTile {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.statTile span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.statTile strong {
+  font-size: 28px;
+}
+
+.statTile small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ghostButton,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.iconButton {
+  padding: 8px;
+}
+
+.ghostButton:hover,
+.iconButton:hover {
+  border-color: var(--teal);
+}
+
+.showMore {
+  margin-top: 12px;
+}
+
+.compactTable th,
+.compactTable td {
+  padding: 7px 6px;
+}
+
+.compactTable a,
+.leaderboard a,
+.rankList a,
+.matchLine {
+  text-decoration: none;
+}
+
+.colorDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* ---------- Tournament ---------- */
+
+.podium {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.podiumChampion,
+.podiumOther {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.podiumChampion {
+  border-color: #e7c873;
+  background: linear-gradient(135deg, #fffbeb, #ffffff);
+  color: #92400e;
+}
+
+.podiumChampion .ghostButton {
+  margin-left: auto;
+}
+
+.podiumChampion span,
+.podiumOther span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.podiumChampion strong {
+  color: var(--text);
+  font-size: 26px;
+}
+
+.podiumOther strong {
+  font-size: 18px;
+}
+
+.bracket {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(130px, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.bracketRound {
+  display: flex;
+  flex-direction: column;
+}
+
+.bracketRound h3 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.bracketMatches {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 8px;
+  flex: 1;
+}
+
+.bracketMatch {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fbfdff;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.bracketMatch:hover {
+  border-color: var(--teal);
+}
+
+.bracketMatch div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bracketMatch .winner {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.bracketMatch em {
+  color: var(--orange);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.groupGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.groupPanel {
+  padding: 12px;
+}
+
+.groupPanel h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.groupPanel table {
+  font-size: 13px;
+}
+
+.groupPanel td:nth-child(2) {
+  width: 100%;
+  white-space: normal;
+}
+
+tr.advanced td {
+  background: #effaf8;
+}
+
+.rankList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+}
+
+.rankList li a {
+  display: grid;
+  grid-template-columns: 22px 78px 1fr;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.rankList li a::before {
+  counter-increment: rank;
+  content: counter(rank);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rankList li a:hover {
+  border-color: var(--teal);
+}
+
+.rankList strong {
+  white-space: nowrap;
+}
+
+.rankList small {
+  grid-column: 3;
+  color: var(--muted);
+}
+
+.matchLineList {
+  display: grid;
+  gap: 6px;
+}
+
+.matchLine {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  flex: 1;
+}
+
+.matchLine:hover {
+  border-color: var(--teal);
+}
+
+.matchLine small {
+  color: var(--muted);
+}
+
+.matchLineTeams {
+  font-weight: 700;
+}
+
+.matchLineWithCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.countPill {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-weight: 800;
+}
+
+/* ---------- Comparisons ---------- */
+
+.pickerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pickerSelect {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.pickerSelect span {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pickerSelect select,
+.filterBar select {
+  min-width: 170px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.recordLine {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.recordLine small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stageBadge {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.alignRight .stageBadge {
+  justify-self: end;
+}
+
+.stageBadge.gold {
+  background: #fef3c7;
+  color: #92400e !important;
+}
+
+.compareHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.compareRow {
+  display: grid;
+  grid-template-columns: 52px 1fr minmax(110px, auto) 1fr 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--surface-2);
+  font-size: 14px;
+}
+
+.compareLabel {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.compareValue {
+  font-variant-numeric: tabular-nums;
+}
+
+.compareValue.right {
+  text-align: right;
+}
+
+.compareValue.leads {
+  font-weight: 800;
+}
+
+.compareBar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.compareBar.left {
+  justify-content: flex-end;
+}
+
+.compareBar.left div {
+  background: var(--teal);
+}
+
+.compareBar.right div {
+  background: var(--orange);
+}
+
+.compareBar div {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.chartFrame.short {
+  min-height: 320px;
+}
+
+.resultPill {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.resultPill.W {
+  background: #d9f3ef;
+  color: #0b4f49;
+}
+
+.resultPill.D {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.resultPill.L {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+/* ---------- Players ---------- */
+
+.playerCompareHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.playerCard {
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.playerCard strong {
+  font-size: 20px;
+}
+
+.compareColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filterBar > select {
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.filterBar input[type="search"],
+.filterBar .matchSearch input {
+  width: min(260px, 60vw);
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.checkLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.leaderboard td {
+  vertical-align: middle;
+}
+
+.leaderboard tr.rowA td {
+  background: #effaf8;
+}
+
+.leaderboard tr.rowB td {
+  background: #fff4ed;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sortButton.active {
+  color: var(--teal);
+}
+
+.compareButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.compareButtons button {
+  width: 28px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-weight: 800;
+}
+
+.compareButtons button:hover {
+  border-color: currentColor;
+}
+
+@media (max-width: 1080px) {
+  .statGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .groupGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 820px) {
+  .statGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .podium,
+  .groupGrid,
+  .playerCompareHeader,
+  .compareColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .podiumChampion {
+    flex-wrap: wrap;
+  }
+
+  .podiumChampion .ghostButton {
+    margin-left: 0;
+  }
+
+  .siteNavInner {
+    width: min(100% - 20px, 1180px);
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .compareRow {
+    grid-template-columns: 44px 1fr minmax(90px, auto) 1fr 44px;
+    gap: 6px;
+  }
+
+  .recordLine {
+    font-size: 22px;
+  }
+
+  .alignRight .stageBadge {
+    justify-self: start;
+  }
+
   .appShell {
     width: min(100% - 20px, 1180px);
     padding-top: 12px;
@@ -309,7 +1024,32 @@ th {
   }
 
   .topBar {
+    flex-direction: column;
     align-items: stretch;
+  }
+
+  .pickerRow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .pickerSelect select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .siteNav nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .siteNav nav a {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .siteNav nav a svg {
+    display: none;
   }
 
   .matchHeader,

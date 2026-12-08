@@ -104,8 +104,8 @@ def test_calculate_match_momentum_returns_real_match_timeline():
     assert set(momentum["team_id"]) == {1, 2}
 
 
-def test_scheduled_match_returns_zero_momentum_for_both_teams():
-    momentum = calculate_match_momentum(104)
+def test_match_without_events_returns_zero_momentum_for_both_teams():
+    momentum = calculate_momentum_by_minute(pd.DataFrame(), [1, 2])
 
     assert len(momentum) == 182
     assert set(momentum["event_score"]) == {0}

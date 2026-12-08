@@ -62,14 +62,13 @@ def test_match_turning_points_endpoint_returns_turning_points_list():
     assert isinstance(response.json()["turning_points"], list)
 
 
-def test_scheduled_match_endpoints_return_empty_lists_where_expected():
+def test_final_match_endpoints_return_completed_match_data():
     events_response = client.get("/matches/104/events")
     stats_response = client.get("/matches/104/stats")
-    turning_points_response = client.get("/matches/104/turning-points")
 
-    assert events_response.json()["events"] == []
-    assert stats_response.json()["stats"] == []
-    assert turning_points_response.json()["turning_points"] == []
+    assert events_response.status_code == 200
+    assert len(events_response.json()["events"]) > 0
+    assert len(stats_response.json()["stats"]) == 2
 
 
 def test_match_teams_endpoint_returns_two_teams():

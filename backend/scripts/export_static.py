@@ -1,4 +1,4 @@
-"""Export every match's dashboard data to static JSON for the hosted frontend.
+"""Export every match's dashboard data, plus tournament, team, and player data, to static JSON for the hosted frontend.
 
 Uses the same services as the FastAPI endpoints, so the static site shows the
 same momentum, turning points, and summaries the API returns. Needs only pandas.
@@ -21,6 +21,11 @@ from app.services.match_service import (
 )
 from app.services.match_summary import build_match_summary
 from app.services.momentum_engine import calculate_match_momentum
+from app.services.tournament_service import (
+    build_player_stats,
+    build_team_profiles,
+    build_tournament_overview,
+)
 from app.services.turning_points import find_match_turning_points
 
 OUTPUT_DIR = Path(__file__).resolve().parents[2] / "frontend" / "public" / "data"
@@ -87,7 +92,14 @@ def main() -> None:
         )
 
     (OUTPUT_DIR / "matches.json").write_text(_to_json({"matches": index}))
-    print(f"Exported {len(index)} matches to {OUTPUT_DIR}")
+
+    teams = build_team_profiles()
+    players = build_player_stats()
+    (OUTPUT_DIR / "tournament.json").write_text(_to_json({"tournament": build_tournament_overview()}))
+    (OUTPUT_DIR / "teams.json").write_text(_to_json({"teams": teams}))
+    (OUTPUT_DIR / "players.json").write_text(_to_json({"players": players}))
+
+    print(f"Exported {len(index)} matches, {len(teams)} teams, and {len(players)} players to {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

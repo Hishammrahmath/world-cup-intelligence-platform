@@ -49,9 +49,9 @@ def test_get_match_team_stats_returns_stats_for_match():
     assert set(stats["match_id"]) == {1}
 
 
-def test_scheduled_match_can_have_no_events_or_stats():
-    events = get_match_events(104)
-    stats = get_match_team_stats(104)
+def test_every_completed_match_has_stats_for_both_teams():
+    for match_id in [1, 52, 104]:
+        stats = get_match_team_stats(match_id)
 
-    assert events.empty
-    assert stats.empty
+        assert len(stats) == 2
+        assert not get_match_events(match_id).empty

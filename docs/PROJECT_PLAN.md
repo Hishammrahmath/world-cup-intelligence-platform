@@ -9,9 +9,9 @@ Build a platform that helps coaches, players, and fans analyze FIFA World Cup 20
 - Display match information
 - Build momentum engine
 
-## Future Versions
-- AI explanations
-- Interactive dashboard
+## Version 2 (done)
+- Fact-only explanations (fan, player, and coach views)
+- Interactive match dashboard
+- Tournament analytics: group tables, knockout bracket, highlights
 - Team comparison
 - Player comparison
-- Tournament analytics
