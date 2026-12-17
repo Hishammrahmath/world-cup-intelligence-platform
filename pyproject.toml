@@ -1,0 +1,18 @@
+# Used only by the Vercel project that hosts the API (server.py).
+# Local development and tests use backend/requirements.txt.
+[project]
+name = "matchiq-api"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.120,<1.0",
+    "pandas>=3.0,<4.0",
+    "anthropic>=1.17,<2.0",
+]
+
+[tool.vercel]
+entrypoint = "server:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]

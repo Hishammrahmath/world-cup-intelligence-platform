@@ -372,3 +372,42 @@ export async function getPlayers(): Promise<PlayerProfile[]> {
   const data = await fetchJson<{ players: PlayerProfile[] }>(url);
   return data.players;
 }
+
+// ---------------------------------------------------------------------------
+// Match Analyst (POST /api/ask on the separately hosted backend)
+// ---------------------------------------------------------------------------
+
+export const ANALYST_API_URL = process.env.NEXT_PUBLIC_ANALYST_API_URL?.replace(/\/$/, "") ?? "";
+
+export type AnalystAnswer = {
+  match_id: number;
+  answer: string;
+  answerable: boolean;
+  cited_minutes: number[];
+  turning_points: Array<{ team: string; start_minute: number; end_minute: number; momentum_change: number }>;
+  tools_used: Array<{ name: string; input: Record<string, unknown> }>;
+  usage: { input_tokens: number; output_tokens: number; model_calls: number; cost_usd: number };
+  latency_ms: number;
+  model: string;
+};
+
+export async function askAnalyst(matchId: number, question: string): Promise<AnalystAnswer> {
+  const response = await fetch(`${ANALYST_API_URL}/api/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ match_id: matchId, question }),
+  });
+
+  if (!response.ok) {
+    let detail = `${response.status} ${response.statusText}`;
+    try {
+      const body = await response.json();
+      if (typeof body.detail === "string") detail = body.detail;
+    } catch {
+      // keep the status text
+    }
+    throw new Error(detail);
+  }
+
+  return response.json() as Promise<AnalystAnswer>;
+}

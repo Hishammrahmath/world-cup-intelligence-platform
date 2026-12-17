@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-data/raw/*.csv
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
@@ -13,3 +12,9 @@ node_modules/
 out/
 
 *.tsbuildinfo
+
+# Secrets
+.env
+.env*
+.vercel
+!.env.example

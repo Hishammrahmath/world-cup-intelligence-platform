@@ -1,0 +1,16 @@
+# Only the API is deployed from the repo root; the site is its own project (root: frontend).
+.env
+.env.*
+**/.env
+**/.env.*
+.git
+.claude
+**/.venv
+**/__pycache__
+**/.pytest_cache
+frontend
+evals
+docs
+backend/tests
+backend/scripts
+data/processed

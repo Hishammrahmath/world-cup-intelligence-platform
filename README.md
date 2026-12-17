@@ -29,6 +29,9 @@ only facts it can calculate.
   team builds momentum.
 - **Player comparison.** Tournament stats for all 1,248 squad players, a
   searchable and sortable leaderboard, and a head-to-head view with per-90 rates.
+- **Ask the Analyst.** Ask a question about any match in plain English. A
+  Claude agent answers using only MatchIQ's own data, cites the minutes and
+  turning points it used, and says so when the data can't answer.
 
 ## Stack
 
@@ -37,7 +40,8 @@ only facts it can calculate.
 | Data and modeling | Python, pandas |
 | API | FastAPI, tested with pytest (Python 3.11+) |
 | Frontend | Next.js, React, TypeScript, Plotly |
-| Hosting | Vercel (static data export) |
+| GenAI | Anthropic Python SDK, Claude Haiku 5.5, tool use |
+| Hosting | Vercel: static site, plus one Python function for `/api/ask` |
 
 ## Data
 
@@ -45,8 +49,9 @@ CSV files from the [FIFA World Cup 2026 Dataset](https://github.com/mominullptr/
 `data/csv/` folder: `teams.csv` (48 teams), `matches.csv` (104 matches),
 `match_events.csv`, `match_team_stats.csv`, `squads_and_players.csv`,
 `player_stats.csv`, `tournament_stages.csv`, and `venues.csv`. Column
-definitions are in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md). Raw CSVs
-go in `data/raw/` and are not committed.
+definitions are in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md). A pinned
+copy of the CSVs (about 250 KB) is committed in `data/raw/` so the hosted API
+can read them.
 
 ## Run it locally
 
@@ -91,3 +96,93 @@ events, players, statistics, tactics, or causes.
 Correct: Momentum shifted near an event.
 Avoid:   Momentum shifted because of an event.
 ```
+
+## Ask the Analyst (GenAI)
+
+Each match page has an **Ask the Analyst** box. Questions like *"What was the
+biggest momentum swing in the final?"* go to `POST /api/ask`, where Claude
+answers by calling MatchIQ's own functions as tools. It never sees anything
+except what those tools return.
+
+```text
+ Browser (static Next.js site, matchiq-nine.vercel.app)
+   │  POST /api/ask {match_id, question}
+   ▼
+ FastAPI on Vercel (matchiq-api-olive.vercel.app)
+   │  per-IP rate limit ─► 429
+   │  validate match ─► 404
+   ▼
+ match_analyst.answer_question()            ┌──────────────────────────────┐
+   │  loop (at most 5 tool calls)            │ analyst_tools.py              │
+   ├──► Claude Haiku 5.5  ── tool_use ──────►│ get_match_summary             │
+   │        ▲                                │ get_momentum_window(start,end)│
+   │        └──────────── tool_result ◄──────│ get_turning_points(team)      │
+   │                                         │ get_events(team, minutes)     │
+   │                                         └──────────┬───────────────────┘
+   │                                                    │ wraps existing code
+   │                                   match_service · momentum · turning_points
+   │                                                    │
+   │                                              data/raw/*.csv
+   ▼
+ JSON answer: answer, answerable, cited_minutes,
+ turning_points (only ones the detector really found), tools_used, usage, latency
+```
+
+**Grounding.** The system prompt allows only facts from tool results. Answers
+cite minutes, and say momentum shifted *near* an event, never *because of* it.
+Questions about data MatchIQ doesn't have (passes, formations, attendance,
+weather, substitutions) return `answerable: false`. The final answer uses
+structured output (a JSON schema). Any turning point Claude cites is checked
+against the detector's real output before it reaches the page.
+
+**Safety and cost.**
+- The API key is read only from the `ANTHROPIC_API_KEY` environment variable
+  (see `backend/.env.example`). `.env` files are gitignored.
+- `max_tokens` is capped at 4,096, with at most 5 tool calls per question.
+- Per-IP rate limit: 10 questions per 10 minutes by default
+  (`ASK_RATE_LIMIT_REQUESTS`, `ASK_RATE_LIMIT_WINDOW_SECONDS`). It is kept in
+  memory per server instance, so on serverless it is approximate.
+- Every request logs one JSON line (`matchiq.analyst`) with the token counts,
+  cost in USD, latency, and tool calls.
+
+### Run it locally
+
+```bash
+cd backend
+cp .env.example .env             # then put your key after ANTHROPIC_API_KEY=
+set -a; source .env; set +a
+python -m uvicorn app.main:app --reload
+```
+
+For the frontend box, set `NEXT_PUBLIC_ANALYST_API_URL=http://127.0.0.1:8000` in
+`frontend/.env.local`. When it is unset, the box is hidden.
+
+### Evals
+
+`evals/questions.jsonl` holds 25 questions across 6 matches. Twenty are
+factual. Each lists the facts a correct answer must contain, as regexes taken
+from MatchIQ's data. Five are trick questions the data can't answer.
+`backend/tests/test_eval_ground_truth.py` checks that every expected fact
+really is in the tool output.
+
+```bash
+set -a; source backend/.env; set +a
+backend/.venv/bin/python evals/run_evals.py
+```
+
+Grading is mechanical, with no LLM judge:
+
+- **Grounded accuracy:** factual answers that contain every required fact.
+- **Correct refusals:** trick questions answered with `answerable: false`.
+
+The script also prints the average latency and the average cost per question,
+and writes every answer to `evals/results/`.
+
+**Measured results:** not yet run. These numbers are filled in only from a
+real run of the script.
+
+### Tests
+
+`python -m pytest tests` (in `backend/`) runs the tool tests, the eval
+ground-truth checks, and a mocked end-to-end test of `/api/ask`. That test
+uses a fake Claude client, so no real API calls are made.

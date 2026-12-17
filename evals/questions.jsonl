@@ -1,0 +1,25 @@
+{"id": "final-biggest-swing", "match_id": 104, "question": "What was the biggest momentum swing in the final?", "trick": false, "required_facts": ["\\bSpain\\b", "\\b101", "\\b106", "Torres"]}
+{"id": "final-winner", "match_id": 104, "question": "Who scored the winning goal, and in what minute?", "trick": false, "required_facts": ["Ferran Torres|\\bTorres\\b", "\\b106"]}
+{"id": "final-sent-off", "match_id": 104, "question": "Which Argentina player was sent off, and when?", "trick": false, "required_facts": ["Fern[aá]ndez", "\\b93"]}
+{"id": "final-arg-yellows", "match_id": 104, "question": "How many yellow cards did Argentina receive?", "trick": false, "required_facts": ["\\b(5|five)\\b[^.]*yellow|yellow[^.]*\\b(5|five)\\b"]}
+{"id": "aus-egy-winner", "match_id": 86, "question": "Who won this match, and how?", "trick": false, "required_facts": ["\\bEgypt\\b", "penalt|shoot-?out", "\\b4\\s*[-–]\\s*2\\b|\\b2\\s*[-–]\\s*4\\b|\\bfour\\b[^.]*\\btwo\\b"]}
+{"id": "aus-egy-aus-goal", "match_id": 86, "question": "How did Australia get their goal?", "trick": false, "required_facts": ["own goal", "\\b55", "Hany"]}
+{"id": "aus-egy-biggest-swing", "match_id": 86, "question": "What was the biggest momentum swing in this match?", "trick": false, "required_facts": ["\\bEgypt\\b", "\\b116", "\\b121"]}
+{"id": "aus-egy-misses", "match_id": 86, "question": "Which players missed in the penalty shootout?", "trick": false, "required_facts": ["Souttar", "Herrington"]}
+{"id": "fra-eng-hattrick", "match_id": 103, "question": "Did anyone score a hat-trick? When were the goals?", "trick": false, "required_facts": ["Saka", "\\b37", "\\b45", "\\b87"]}
+{"id": "fra-eng-comeback", "match_id": 103, "question": "When did France's comeback start, and who scored first for France?", "trick": false, "required_facts": ["Mbapp[eé]", "\\b48"]}
+{"id": "fra-eng-mbappe", "match_id": 103, "question": "How many goals did Mbappe score, and in which minutes?", "trick": false, "required_facts": ["\\b(2|two)\\b", "\\b48", "\\b66"]}
+{"id": "fra-eng-eng-tps", "match_id": 103, "question": "How many turning points did England have?", "trick": false, "required_facts": ["\\b(5|five)\\b"]}
+{"id": "eng-cro-croatia-scorers", "match_id": 22, "question": "Who scored for Croatia?", "trick": false, "required_facts": ["Baturina", "Musa"]}
+{"id": "eng-cro-halftime", "match_id": 22, "question": "What was the score at half-time?", "trick": false, "required_facts": ["\\b2\\s*[-–]\\s*2\\b|\\b2.all\\b|\\btwo.all\\b|level at 2|level at two"]}
+{"id": "eng-cro-sot", "match_id": 22, "question": "Which team had more shots on target, and how many did each have?", "trick": false, "required_facts": ["\\bEngland\\b", "\\b11\\b", "\\b5\\b"]}
+{"id": "ger-cuw-brace", "match_id": 9, "question": "Which Germany player scored twice, and when?", "trick": false, "required_facts": ["Havertz", "\\b45", "\\b88"]}
+{"id": "ger-cuw-cuw-goal", "match_id": 9, "question": "When did Curaçao score, and did it produce a turning point?", "trick": false, "required_facts": ["\\b21", "Comenencia", "\\b16"]}
+{"id": "ger-cuw-xg", "match_id": 9, "question": "What was each team's expected goals (xG)?", "trick": false, "required_facts": ["4\\.82", "0\\.44"]}
+{"id": "mex-rsa-reds", "match_id": 1, "question": "Who was shown a red card in this match?", "trick": false, "required_facts": ["Sithole", "Zwane", "Montes"]}
+{"id": "mex-rsa-mex-tps", "match_id": 1, "question": "When were Mexico's momentum turning points?", "trick": false, "required_facts": ["\\b9\\b", "\\b62\\b", "\\b67\\b"]}
+{"id": "trick-passes", "match_id": 104, "question": "How many passes did Spain complete?", "trick": true, "required_facts": []}
+{"id": "trick-formation", "match_id": 22, "question": "What formation did England play?", "trick": true, "required_facts": []}
+{"id": "trick-attendance", "match_id": 103, "question": "How many fans attended this match?", "trick": true, "required_facts": []}
+{"id": "trick-substitution", "match_id": 9, "question": "Who was the first player substituted?", "trick": true, "required_facts": []}
+{"id": "trick-weather", "match_id": 86, "question": "What was the weather like during the match?", "trick": true, "required_facts": []}

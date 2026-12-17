@@ -960,6 +960,94 @@ tr.advanced td {
   border-color: currentColor;
 }
 
+/* ---------- Ask the Analyst ---------- */
+
+.askForm {
+  display: flex;
+  gap: 8px;
+}
+
+.askForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.askForm input:focus {
+  outline: 2px solid #99d6cd;
+  border-color: var(--teal);
+}
+
+.askForm button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.askForm button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.suggestions button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.suggestions button:hover {
+  border-color: var(--teal);
+}
+
+.askAnswer {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfdff;
+}
+
+.askAnswer p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.askTurningPoints strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.askTurningPoints ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+
 @media (max-width: 1080px) {
   .statGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1050,6 +1138,19 @@ tr.advanced td {
 
   .siteNav nav a svg {
     display: none;
+  }
+
+  .askForm {
+    flex-direction: column;
+  }
+
+  .askPanel .panelTitle {
+    flex-wrap: wrap;
+  }
+
+  .askPanel .panelTitle small {
+    margin-left: 0;
+    width: 100%;
   }
 
   .matchHeader,

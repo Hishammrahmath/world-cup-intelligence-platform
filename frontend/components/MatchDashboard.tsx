@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, Brain, ClipboardList, Dumbbell, Search } from "lucide-react";
 import { getMatchDashboard, getMatchList, type MatchDashboardData, type MatchListItem } from "@/lib/api";
+import AskAnalyst from "./AskAnalyst";
 import EventTimeline from "./EventTimeline";
 import MomentumChart from "./MomentumChart";
 import StatsTable from "./StatsTable";
@@ -141,6 +142,8 @@ export default function MatchDashboard({ initialMatchId }: Props) {
             </div>
             <p>{explanation}</p>
           </section>
+
+          <AskAnalyst matchId={data.match.match_id} homeTeam={homeTeam} awayTeam={awayTeam} />
 
           <section className="dashboardGrid">
             <div className="widePanel">
