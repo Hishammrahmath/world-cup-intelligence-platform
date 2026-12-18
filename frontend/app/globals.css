@@ -2302,3 +2302,261 @@ td a:hover {
     font-size: 40px;
   }
 }
+
+/* ---------- Ask the Analyst: the one cobalt card, so it stands out ---------- */
+
+.sticker.askCard {
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: 0 1px 0 var(--cobalt-deep), 0 22px 40px -22px rgba(26, 37, 194, 0.9);
+}
+
+.askCard .cardHead h2 {
+  color: #fff;
+}
+
+.askCard .statusPill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.askCard .statusPill i {
+  background: #5ee08f;
+  box-shadow: 0 0 0 3px rgba(94, 224, 143, 0.25);
+}
+
+.askCard .askForm input {
+  background: #fff;
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.askCard .askForm input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(233, 184, 36, 0.45);
+}
+
+.askCard .primaryButton {
+  background: var(--foil);
+  color: var(--ink);
+  box-shadow: 0 1px 0 rgba(122, 90, 0, 0.35);
+}
+
+.askCard .primaryButton:hover:not(:disabled) {
+  background: var(--gold);
+}
+
+.askCard .primaryButton:disabled {
+  background: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+
+.askCard .transcript.example {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.askCard .exampleTag {
+  color: var(--gold);
+}
+
+.askCard .turn > span,
+.askCard .turn.analyst > span {
+  color: var(--cobalt-mute);
+}
+
+.askCard .turn.you {
+  color: var(--cobalt-ink);
+}
+
+.askCard .turn .meta {
+  color: var(--cobalt-mute);
+}
+
+.askCard .citedPoints li {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.askCard .notInData {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.askCard .suggestions button {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.askCard .suggestions button:hover {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.askCard .textButton {
+  color: var(--gold);
+}
+
+.askCard .thinking i {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), var(--gold), rgba(255, 255, 255, 0.2));
+  background-size: 200% 100%;
+}
+
+.askCard :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* ---------- Wordmark AI chip ---------- */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiChip {
+  display: inline-grid;
+  place-items: center;
+  padding: 3px 6px 2px;
+  border-radius: 5px;
+  background: var(--foil);
+  color: var(--ink);
+  font: 800 0.55em/1 var(--display);
+  letter-spacing: 0.06em;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Home intro: MatchIQ, then AI, then the description ---------- */
+
+.intro {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px 36px;
+  background: var(--cobalt-deep);
+  color: #fff;
+}
+
+.introInner {
+  max-width: 880px;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.introMark {
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  font: 800 clamp(64px, 12vw, 168px) / 0.9 var(--display);
+  letter-spacing: 0.005em;
+}
+
+.introMatch {
+  animation: introRise 0.8s var(--ease) 0.1s both;
+}
+
+.introMatch b {
+  color: var(--gold);
+}
+
+.introAi {
+  display: inline-grid;
+  place-items: center;
+  padding: 0.08em 0.16em 0.04em;
+  border-radius: 0.12em;
+  background: var(--foil);
+  color: var(--ink);
+  font-size: 0.62em;
+  box-shadow: 0 0.06em 0 rgba(122, 90, 0, 0.45), 0 0.3em 0.5em -0.25em rgba(0, 0, 0, 0.55);
+  transform: rotate(-5deg);
+  animation: introPress 0.6s var(--ease) 0.95s both;
+}
+
+.introLead {
+  max-width: 62ch;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--cobalt-ink);
+  animation: introRise 0.8s var(--ease) 1.6s both;
+}
+
+.introFacts {
+  font: 700 16px var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  animation: introRise 0.8s var(--ease) 1.85s both;
+}
+
+.introCue {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 600;
+  animation: introRise 0.8s var(--ease) 2.3s both;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.introCue:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold);
+}
+
+.introCue svg {
+  animation: introBob 1.6s ease-in-out 3s infinite;
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes introPress {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-14deg);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes introBob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introCue svg {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    min-height: calc(100svh - 58px);
+    padding: 40px 20px 120px;
+  }
+}

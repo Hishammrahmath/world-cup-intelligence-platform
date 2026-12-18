@@ -12,7 +12,7 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "MatchIQ · World Cup 2026 Momentum Analytics",
+  title: "MatchIQ AI · World Cup 2026 Momentum Analytics",
   description:
     "Event-weighted momentum, turning points, tournament analytics, and team and player comparisons for every FIFA World Cup 2026 match.",
 };

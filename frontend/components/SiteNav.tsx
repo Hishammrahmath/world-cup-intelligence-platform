@@ -34,8 +34,11 @@ export default function SiteNav() {
   return (
     <>
       <aside className="rail">
-        <Link href="/" className="wordmark" aria-label="MatchIQ home">
-          Match<b>IQ</b>
+        <Link href="/" className="wordmark" aria-label="MatchIQ AI home">
+          <span>
+            Match<b>IQ</b>
+          </span>{" "}
+          <span className="aiChip">AI</span>
         </Link>
         <p className="railNote">FIFA World Cup 2026, every match explained by momentum.</p>
 
@@ -79,8 +82,11 @@ export default function SiteNav() {
       </aside>
 
       <header className="mobileBar">
-        <Link href="/" className="wordmark" aria-label="MatchIQ home">
-          Match<b>IQ</b>
+        <Link href="/" className="wordmark" aria-label="MatchIQ AI home">
+          <span>
+            Match<b>IQ</b>
+          </span>{" "}
+          <span className="aiChip">AI</span>
         </Link>
       </header>
 
