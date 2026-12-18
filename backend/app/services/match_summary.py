@@ -90,9 +90,14 @@ def _build_fan_explanation(facts: dict) -> str:
 
     return (
         f"{home} played {away} and the match finished {score['home']}-{score['away']}. "
-        f"The dataset lists {facts['event_count']} tracked events, including "
-        f"{facts['goal_count']} goals and {facts['turning_point_count']} momentum turning points."
+        f"The dataset lists {_count(facts['event_count'], 'tracked event')}, including "
+        f"{_count(facts['goal_count'], 'goal')} and "
+        f"{_count(facts['turning_point_count'], 'momentum turning point')}."
     )
+
+
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}{'' if number == 1 else 's'}"
 
 
 def _build_player_explanation(facts: dict) -> str:

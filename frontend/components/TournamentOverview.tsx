@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Crown, Flame, GitBranch, Goal, LayoutGrid, Medal, Network, Trophy } from "lucide-react";
 import { getTournament, type MatchCard, type PlayerBrief, type TournamentOverview as Overview } from "@/lib/api";
-import { MatchLine, PageHeader, StatTile, StatusBanner, matchHref, teamCode } from "./ui";
+import { MatchLine, PageHeader, StatTile, StatusBanner, matchHref, scoreText, teamCode } from "./ui";
 
 export default function TournamentOverview() {
   const [data, setData] = useState<Overview | null>(null);
@@ -17,9 +17,10 @@ export default function TournamentOverview() {
   }, []);
 
   return (
-    <main className="appShell">
+    <main className="sheet">
       <PageHeader
-        title="Tournament Overview"
+        tag="104 matches"
+        title="Tournament"
         tagline="Group tables, the knockout bracket, and the matches where momentum swung hardest, all calculated from match data."
       />
 
@@ -28,6 +29,8 @@ export default function TournamentOverview() {
       {data && (
         <>
           <Podium podium={data.podium} />
+
+          <ResultsMarquee rounds={data.knockout} />
 
           <section className="statGrid">
             <StatTile label="Matches" value={data.totals.matches_played} />
@@ -117,6 +120,28 @@ export default function TournamentOverview() {
         </>
       )}
     </main>
+  );
+}
+
+function ResultsMarquee({ rounds }: { rounds: Overview["knockout"] }) {
+  const results = [...rounds].reverse().flatMap((round) => round.matches);
+  if (results.length === 0) return null;
+  // Rendered twice so the strip loops seamlessly; the copy is hidden from assistive tech.
+  return (
+    <nav className="marquee" aria-label="Knockout results">
+      <div className="marqueeTrack">
+        {[0, 1].map((copy) => (
+          <div key={copy} style={{ display: "flex" }} aria-hidden={copy === 1}>
+            {results.map((match) => (
+              <Link key={match.match_id} href={matchHref(match.match_id)} tabIndex={copy === 1 ? -1 : undefined}>
+                <small>{match.stage_name}</small>
+                {teamCode(match.home_team)} {scoreText(match)} {teamCode(match.away_team)}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </div>
+    </nav>
   );
 }
 

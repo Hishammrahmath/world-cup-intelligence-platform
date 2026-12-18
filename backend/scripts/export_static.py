@@ -19,6 +19,7 @@ from app.services.match_service import (
     get_match_team_stats,
     get_match_teams,
 )
+from app.services.analyst_tools import _lookups
 from app.services.match_summary import build_match_summary
 from app.services.momentum_engine import calculate_match_momentum
 from app.services.tournament_service import (
@@ -57,16 +58,32 @@ def main() -> None:
     matches_dir.mkdir(parents=True, exist_ok=True)
 
     matches = get_all_matches()
+    lookups = _lookups()
     index = []
 
     for _, match in matches.iterrows():
         match_id = int(match["match_id"])
         teams = get_match_teams(match_id)
         turning_points = find_match_turning_points(match_id)
+        events = _records(get_match_events(match_id))
+        potm_id = match.get("player_of_the_match_id")
+        stage_name = lookups["stages"].get(int(match["stage_id"]))
+        # Display names for the frontend, which has no player or venue tables.
+        context = {
+            "stage_name": stage_name,
+            "venue": lookups["venues"].get(int(match["venue_id"])),
+            "player_of_the_match": None if pd.isna(potm_id) else lookups["players"].get(int(potm_id)),
+            "players": {
+                str(int(event["player_id"])): lookups["players"].get(int(event["player_id"]))
+                for event in events
+                if event.get("player_id") is not None and not pd.isna(event["player_id"])
+            },
+        }
         payload = {
             "match": _record(match),
+            "context": context,
             "teams": _records(teams),
-            "events": _records(get_match_events(match_id)),
+            "events": events,
             "stats": _records(get_match_team_stats(match_id)),
             "momentum": _records(calculate_match_momentum(match_id)),
             "turning_points": turning_points,
@@ -81,6 +98,7 @@ def main() -> None:
             {
                 "match_id": match_id,
                 "date": match["date"],
+                "stage_name": stage_name,
                 "home_team": None if home is None else home["team_name"],
                 "home_code": None if home is None else home["fifa_code"],
                 "away_team": None if away is None else away["team_name"],

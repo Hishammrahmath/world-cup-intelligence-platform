@@ -178,8 +178,22 @@ Grading is mechanical, with no LLM judge:
 The script also prints the average latency and the average cost per question,
 and writes every answer to `evals/results/`.
 
-**Measured results:** not yet run. These numbers are filled in only from a
-real run of the script.
+**Measured results** (one run on 18 December 2026: `claude-haiku-5-5`, effort
+medium, at most 5 tool calls; copied exactly from the script's output):
+
+| Metric | Result |
+|---|---|
+| Grounded accuracy | 20/20 = 100.0% |
+| Correct refusals (trick questions) | 5/5 = 100.0% |
+| Average latency | 2904 ms (median 2540 ms) |
+| Average cost per question | $0.000543 (total $0.013569 for 25 questions) |
+| Average tokens | 6 in / 289 out |
+| Errors | 0 |
+
+The "in" token figure counts only uncached input. The system prompt and tool
+definitions are prompt-cached, and the cost above includes those cache writes
+and reads. This is a single run of 25 questions, so treat the accuracy as a
+result on this eval set, not a general guarantee.
 
 ### Tests
 

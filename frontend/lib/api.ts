@@ -16,6 +16,16 @@ export type Match = {
   result_type: string | null;
   home_xg: number;
   away_xg: number;
+  home_penalty_score?: number | null;
+  away_penalty_score?: number | null;
+};
+
+/** Display names from the static export; absent when reading the live API. */
+export type MatchContext = {
+  stage_name: string | null;
+  venue: string | null;
+  player_of_the_match: string | null;
+  players: Record<string, string | null>;
 };
 
 export type Team = {
@@ -84,6 +94,7 @@ export type MatchSummary = {
 export type MatchListItem = {
   match_id: number;
   date: string;
+  stage_name?: string | null;
   home_team: string | null;
   home_code: string | null;
   away_team: string | null;
@@ -95,6 +106,7 @@ export type MatchListItem = {
 
 export type MatchDashboardData = {
   match: Match;
+  context: MatchContext | null;
   teams: Team[];
   events: Event[];
   stats: TeamStats[];
@@ -139,6 +151,7 @@ export async function getMatchDashboard(matchId: number): Promise<MatchDashboard
   if (!API_BASE_URL) {
     const data = await fetchJson<{
       match: Match;
+      context?: MatchContext;
       teams: Team[];
       events: Event[];
       stats: TeamStats[];
@@ -149,6 +162,7 @@ export async function getMatchDashboard(matchId: number): Promise<MatchDashboard
 
     return {
       match: data.match,
+      context: data.context ?? null,
       teams: data.teams,
       events: data.events,
       stats: data.stats,
@@ -170,6 +184,7 @@ export async function getMatchDashboard(matchId: number): Promise<MatchDashboard
 
   return {
     match: match.match,
+    context: null,
     teams: teams.teams,
     events: events.events,
     stats: stats.stats,

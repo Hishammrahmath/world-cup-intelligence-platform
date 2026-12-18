@@ -10,8 +10,11 @@ import { CompareRow, PageHeader, StatusBanner, matchHref, readQuery, teamCode, w
 
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false });
 
-const COLOR_A = "#0f766e";
-const COLOR_B = "#c2410c";
+const COLOR_A = "#e4572e";
+const COLOR_B = "#1784cc";
+// Darker shades of the team colours for text, borders and labels (AA on white).
+const TEXT_A = "#b8401c";
+const TEXT_B = "#0b6aa8";
 
 export default function TeamComparison() {
   const [teams, setTeams] = useState<TeamProfile[]>([]);
@@ -55,18 +58,19 @@ export default function TeamComparison() {
   }
 
   return (
-    <main className="appShell">
+    <main className="sheet">
       <PageHeader
-        title="Team Comparison"
+        tag="48 teams"
+        title="Teams"
         tagline="Put any two of the 48 teams side by side: results, per-match stats, xG, and when in a match each team builds momentum."
       >
         {teams.length > 0 && (
           <div className="pickerRow">
-            <TeamSelect label="Team A" value={teamAId} teams={sortedTeams} onChange={(id) => choose("a", id)} color={COLOR_A} />
+            <TeamSelect label="Team A" value={teamAId} teams={sortedTeams} onChange={(id) => choose("a", id)} color={TEXT_A} />
             <button type="button" className="iconButton" onClick={swap} aria-label="Swap teams">
               <ArrowLeftRight size={18} />
             </button>
-            <TeamSelect label="Team B" value={teamBId} teams={sortedTeams} onChange={(id) => choose("b", id)} color={COLOR_B} />
+            <TeamSelect label="Team B" value={teamBId} teams={sortedTeams} onChange={(id) => choose("b", id)} color={TEXT_B} />
           </div>
         )}
       </PageHeader>
@@ -79,9 +83,9 @@ export default function TeamComparison() {
             <TeamHeader team={teamA} />
             <div className="scoreBlock">
               <div className="recordLine">
-                <span style={{ color: COLOR_A }}>{teamA.won}-{teamA.drawn}-{teamA.lost}</span>
+                <span style={{ color: TEXT_A }}>{teamA.won}-{teamA.drawn}-{teamA.lost}</span>
                 <small>W-D-L</small>
-                <span style={{ color: COLOR_B }}>{teamB.won}-{teamB.drawn}-{teamB.lost}</span>
+                <span style={{ color: TEXT_B }}>{teamB.won}-{teamB.drawn}-{teamB.lost}</span>
               </div>
             </div>
             <TeamHeader team={teamB} alignRight />
@@ -134,8 +138,8 @@ export default function TeamComparison() {
               <PeriodChart teamA={teamA} teamB={teamB} />
             </div>
 
-            <MatchList team={teamA} color={COLOR_A} />
-            <MatchList team={teamB} color={COLOR_B} />
+            <MatchList team={teamA} color={TEXT_A} />
+            <MatchList team={teamB} color={TEXT_B} />
           </section>
         </>
       )}
@@ -188,8 +192,8 @@ function TeamHeader({ team, alignRight = false }: { team: TeamProfile; alignRigh
 function CompareHeader({ teamA, teamB }: { teamA: TeamProfile; teamB: TeamProfile }) {
   return (
     <div className="compareHeader">
-      <span style={{ color: COLOR_A }}>{teamA.fifa_code}</span>
-      <span style={{ color: COLOR_B }}>{teamB.fifa_code}</span>
+      <span style={{ color: TEXT_A }}>{teamA.fifa_code}</span>
+      <span style={{ color: TEXT_B }}>{teamB.fifa_code}</span>
     </div>
   );
 }
@@ -247,9 +251,9 @@ function PeriodChart({ teamA, teamB }: { teamA: TeamProfile; teamB: TeamProfile 
     margin: { l: 44, r: 20, t: 12, b: 42 },
     paper_bgcolor: "transparent",
     plot_bgcolor: "transparent",
-    font: { color: "#1f2937" },
+    font: { color: "#454d61", family: "var(--font-ui), sans-serif" },
     xaxis: { title: { text: "Match period (minutes)" } },
-    yaxis: { title: { text: "Event score per match" }, gridcolor: "#e5e7eb", zerolinecolor: "#94a3b8" },
+    yaxis: { title: { text: "Event score per match" }, gridcolor: "#e9edf5", zerolinecolor: "#b8c0d3" },
     legend: { orientation: "h", y: -0.25 },
   };
 

@@ -1,57 +1,51 @@
-import { Table2 } from "lucide-react";
 import type { Team, TeamStats } from "@/lib/api";
+import { CompareRow } from "./ui";
 
 type Props = {
   stats: TeamStats[];
-  teamsById: Map<number, Team>;
+  homeTeam: Team;
+  awayTeam: Team;
 };
 
-const STAT_COLUMNS: Array<{ key: keyof TeamStats; label: string }> = [
-  { key: "possession_pct", label: "Poss." },
+const ROWS: Array<{ key: keyof TeamStats; label: string; lowerIsBetter?: boolean; suffix?: string }> = [
+  { key: "possession_pct", label: "Possession", suffix: "%" },
   { key: "total_shots", label: "Shots" },
-  { key: "shots_on_target", label: "SOT" },
+  { key: "shots_on_target", label: "On target" },
   { key: "corners", label: "Corners" },
-  { key: "fouls", label: "Fouls" },
   { key: "saves", label: "Saves" },
+  { key: "fouls", label: "Fouls", lowerIsBetter: true },
+  { key: "offsides", label: "Offsides", lowerIsBetter: true },
 ];
 
-export default function StatsTable({ stats, teamsById }: Props) {
+export default function StatsTable({ stats, homeTeam, awayTeam }: Props) {
+  const home = stats.find((row) => row.team_id === homeTeam.team_id);
+  const away = stats.find((row) => row.team_id === awayTeam.team_id);
+
   return (
-    <section className="panel">
-      <div className="panelTitle">
-        <Table2 size={18} />
-        <h2>Team Stats</h2>
+    <section className="sticker statsCard">
+      <div className="cardHead">
+        <h2>Team stats</h2>
+        <ul className="seriesKey">
+          <li><i style={{ background: "var(--home)" }} />{homeTeam.fifa_code}</li>
+          <li><i style={{ background: "var(--away)" }} />{awayTeam.fifa_code}</li>
+        </ul>
       </div>
-      {stats.length === 0 ? (
-        <p className="emptyState">No team stats are available for this match.</p>
+      {!home || !away ? (
+        <p className="empty">No team stats are recorded for this match.</p>
       ) : (
-        <div className="tableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Team</th>
-                {STAT_COLUMNS.map((column) => (
-                  <th key={column.key}>{column.label}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {stats.map((row) => {
-                const team = teamsById.get(row.team_id);
-                return (
-                  <tr key={row.team_id}>
-                    <td>{team?.fifa_code ?? row.team_id}</td>
-                    {STAT_COLUMNS.map((column) => (
-                      <td key={column.key}>{row[column.key]}</td>
-                    ))}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        <div className="compareList">
+          {ROWS.map((row) => (
+            <CompareRow
+              key={row.key}
+              label={row.label}
+              a={Number(home[row.key])}
+              b={Number(away[row.key])}
+              format={(value) => `${value}${row.suffix ?? ""}`}
+              lowerIsBetter={row.lowerIsBetter}
+            />
+          ))}
         </div>
       )}
     </section>
   );
 }
-

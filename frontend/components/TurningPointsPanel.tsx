@@ -1,42 +1,53 @@
-import { GitBranch } from "lucide-react";
 import type { Team, TurningPoint } from "@/lib/api";
 
 type Props = {
   turningPoints: TurningPoint[];
   teamsById: Map<number, Team>;
+  homeTeamId: number;
+  players: Record<string, string | null>;
 };
 
-export default function TurningPointsPanel({ turningPoints, teamsById }: Props) {
-  return (
-    <section className="panel">
-      <div className="panelTitle">
-        <GitBranch size={18} />
-        <h2>Turning Points</h2>
-      </div>
-      {turningPoints.length === 0 ? (
-        <p className="emptyState">No sustained momentum shifts were detected.</p>
-      ) : (
-        <div className="turningList">
-          {turningPoints.slice(0, 6).map((point) => {
-            const team = teamsById.get(point.team_id);
-            const nearbyEvents = point.nearby_events.map((event) => event.event_type).join(", ");
+export default function TurningPointsPanel({ turningPoints, teamsById, homeTeamId, players }: Props) {
+  const sorted = [...turningPoints].sort((a, b) => a.start_minute - b.start_minute);
 
+  return (
+    <section className="sticker tpCard">
+      <div className="cardHead">
+        <h2>Turning points</h2>
+        <p>
+          {sorted.length === 0
+            ? "None detected"
+            : `${sorted.length} collected · a team's momentum rose by 5 or more within five minutes`}
+        </p>
+      </div>
+      {sorted.length === 0 ? (
+        <p className="empty">Neither team's momentum rose by 5 or more within five minutes, so this page has no foil stickers.</p>
+      ) : (
+        <ol className="tpList">
+          {sorted.map((point) => {
+            const team = teamsById.get(point.team_id);
+            const side = point.team_id === homeTeamId ? "home" : "away";
+            const nearby = point.nearby_events
+              .map((event) => {
+                const name = event.player_id != null ? players[String(event.player_id)] : null;
+                return `${event.event_type}${name ? ` (${name})` : ""} ${event.minute}'`;
+              })
+              .join(", ");
             return (
-              <article className="turningItem" key={`${point.team_id}-${point.start_minute}-${point.end_minute}`}>
+              <li key={`${point.team_id}-${point.start_minute}-${point.end_minute}`}>
+                <span className="foilChip big">+{point.change_size.toFixed(0)}</span>
                 <div>
                   <strong>
-                    {point.start_minute}'-{point.end_minute}'
+                    <i className="dot" style={{ background: `var(--${side})` }} />
+                    {team?.team_name ?? `Team ${point.team_id}`} · {point.start_minute}'–{point.end_minute}'
                   </strong>
-                  <span>{team?.team_name ?? `Team ${point.team_id}`}</span>
+                  <small>{nearby ? `Near: ${nearby}` : "No tracked events within two minutes."}</small>
                 </div>
-                <p>Momentum increased by {point.change_size.toFixed(1)} points.</p>
-                {nearbyEvents && <small>Nearby events: {nearbyEvents}</small>}
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       )}
     </section>
   );
 }
-

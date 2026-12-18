@@ -4,21 +4,23 @@ import type { MatchCard, TeamRef } from "@/lib/api";
 export function PageHeader({
   title,
   tagline,
+  tag,
   children,
 }: {
   title: string;
   tagline: string;
+  tag?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="topBar">
-      <div>
-        <p className="eyebrow">MatchIQ · FIFA World Cup 2026</p>
+    <header className="pageHead">
+      {tag && <span className="pageTag">{tag}</span>}
+      <div className="pageTitle">
         <h1>{title}</h1>
-        <p className="tagline">{tagline}</p>
+        <p>{tagline}</p>
       </div>
       {children}
-    </section>
+    </header>
   );
 }
 
@@ -33,8 +35,8 @@ export function StatTile({ label, value, note }: { label: string; value: React.R
 }
 
 export function StatusBanner({ error, loading }: { error: string | null; loading: boolean }) {
-  if (error) return <div className="statusBanner error">{error}</div>;
-  if (loading) return <div className="statusBanner">Loading tournament data...</div>;
+  if (error) return <div className="notice error">{error}</div>;
+  if (loading) return <div className="notice loading">Loading the album…</div>;
   return null;
 }
 

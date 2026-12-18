@@ -6,8 +6,9 @@ import { ArrowDown, ArrowLeftRight, Filter, Search, Users } from "lucide-react";
 import { getPlayers, type PlayerProfile } from "@/lib/api";
 import { CompareRow, PageHeader, StatusBanner, readQuery, writeQuery } from "./ui";
 
-const COLOR_A = "#0f766e";
-const COLOR_B = "#c2410c";
+// Darker shades of the team colours for text, borders and labels (AA on white).
+const TEXT_A = "#b8401c";
+const TEXT_B = "#0b6aa8";
 const PAGE_SIZE = 50;
 
 type SortKey =
@@ -96,9 +97,10 @@ export default function PlayerComparison() {
   }
 
   return (
-    <main className="appShell">
+    <main className="sheet">
       <PageHeader
-        title="Player Comparison"
+        tag="1,248 players"
+        title="Players"
         tagline="Tournament stats for all 1,248 squad players. Pick any two to compare, or filter the leaderboard by team and position."
       />
 
@@ -115,8 +117,8 @@ export default function PlayerComparison() {
               </button>
             </div>
             <div className="playerCompareHeader">
-              <PlayerCard player={playerA} color={COLOR_A} />
-              <PlayerCard player={playerB} color={COLOR_B} alignRight />
+              <PlayerCard player={playerA} color={TEXT_A} />
+              <PlayerCard player={playerB} color={TEXT_B} alignRight />
             </div>
             <div className="compareColumns">
               <div>
@@ -234,10 +236,10 @@ export default function PlayerComparison() {
                     <td>{player.yellow_cards}</td>
                     <td>{formatValue(player.market_value_eur)}</td>
                     <td className="compareButtons">
-                      <button type="button" style={{ color: COLOR_A }} onClick={() => choose("a", player.player_id)} aria-label={`Set ${player.player_name} as player A`}>
+                      <button type="button" style={{ color: TEXT_A }} onClick={() => choose("a", player.player_id)} aria-label={`Set ${player.player_name} as player A`}>
                         A
                       </button>
-                      <button type="button" style={{ color: COLOR_B }} onClick={() => choose("b", player.player_id)} aria-label={`Set ${player.player_name} as player B`}>
+                      <button type="button" style={{ color: TEXT_B }} onClick={() => choose("b", player.player_id)} aria-label={`Set ${player.player_name} as player B`}>
                         B
                       </button>
                     </td>

@@ -1,0 +1,500 @@
+{
+  "summary": {
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "questions": 25,
+    "errors": 0,
+    "grounded_accuracy": "20/20",
+    "grounded_accuracy_pct": 100.0,
+    "refusal_accuracy": "5/5",
+    "refusal_accuracy_pct": 100.0,
+    "avg_latency_ms": 2904,
+    "median_latency_ms": 2540,
+    "avg_cost_usd": 0.000543,
+    "total_cost_usd": 0.013569,
+    "avg_input_tokens": 6,
+    "avg_output_tokens": 289
+  },
+  "results": [
+    {
+      "id": "final-biggest-swing",
+      "trick": false,
+      "match_id": 104,
+      "question": "What was the biggest momentum swing in the final?",
+      "answer": "The biggest momentum swing in the final (Spain 1-0 Argentina after extra time) was Spain's only detected turning point, a rise of 7.0 between minutes 101 and 106. It lines up with Ferran Torres's goal in the 106th minute, assisted by Nicholas Williams, though the data shows the shift came near that goal rather than proving it caused it. MatchIQ detected no other turning points for either team in this match.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points"
+      ],
+      "latency_ms": 7797,
+      "input_tokens": 6,
+      "output_tokens": 286,
+      "cache_creation_input_tokens": 2837,
+      "cache_read_input_tokens": 1996,
+      "cost_usd": 0.0005181849999999999
+    },
+    {
+      "id": "final-winner",
+      "trick": false,
+      "match_id": 104,
+      "question": "Who scored the winning goal, and in what minute?",
+      "answer": "Ferran Torres scored the only and therefore winning goal for Spain, in the 106th minute of extra time, as Spain beat Argentina 1-0 in the Final at MetLife Stadium.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 1778,
+      "input_tokens": 6,
+      "output_tokens": 132,
+      "cache_creation_input_tokens": 2501,
+      "cache_read_input_tokens": 1997,
+      "cost_usd": 0.000399195
+    },
+    {
+      "id": "final-sent-off",
+      "trick": false,
+      "match_id": 104,
+      "question": "Which Argentina player was sent off, and when?",
+      "answer": "Enzo Jerémias Fernandez of Argentina was sent off in the 93rd minute, receiving a second yellow card after a first yellow in the 83rd minute. Argentina's only red card in the match is his, and the data shows Spain won 1-0 after extra time, with Ferran Torres scoring in the 106th minute.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_events"
+      ],
+      "latency_ms": 3789,
+      "input_tokens": 8,
+      "output_tokens": 274,
+      "cache_creation_input_tokens": 3099,
+      "cache_read_input_tokens": 4496,
+      "cost_usd": 0.000570135
+    },
+    {
+      "id": "final-arg-yellows",
+      "trick": false,
+      "match_id": 104,
+      "question": "How many yellow cards did Argentina receive?",
+      "answer": "Argentina received 5 yellow cards in this match, plus 1 red card, according to the team stats. Spain received none. Spain won 1-0 after extra time, with Ferran Torres scoring in the 106th minute.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2540,
+      "input_tokens": 6,
+      "output_tokens": 259,
+      "cache_creation_input_tokens": 2526,
+      "cache_read_input_tokens": 1996,
+      "cost_usd": 0.00046581
+    },
+    {
+      "id": "aus-egy-winner",
+      "trick": false,
+      "match_id": 86,
+      "question": "Who won this match, and how?",
+      "answer": "Egypt won on penalties, 4-2, after the match ended 1-1 in normal time and extra time. Ashour Metwaly Emam scored for Egypt in the 13th minute, and Australia equalised in the 55th minute through an own goal by Egypt's Hany Gamal Mohamed Hany. Egypt had 58% possession and 16 shots to Australia's 42% and 11, and Hamed Mahrous Mohamed Salah was named player of the match.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2747,
+      "input_tokens": 6,
+      "output_tokens": 430,
+      "cache_creation_input_tokens": 2582,
+      "cache_read_input_tokens": 1990,
+      "cost_usd": 0.00055825
+    },
+    {
+      "id": "aus-egy-aus-goal",
+      "trick": false,
+      "match_id": 86,
+      "question": "How did Australia get their goal?",
+      "answer": "Australia's goal came from an own goal by Egypt's Hany Gamal Mohamed Hany in the 55th minute, which tied the match 1-1. Egypt had opened the scoring through Ashour Metwaly Emam in the 13th minute. The match then went to a penalty shootout, which Egypt won 4-2.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2326,
+      "input_tokens": 6,
+      "output_tokens": 315,
+      "cache_creation_input_tokens": 2583,
+      "cache_read_input_tokens": 1991,
+      "cost_usd": 0.000500885
+    },
+    {
+      "id": "aus-egy-biggest-swing",
+      "trick": false,
+      "match_id": 86,
+      "question": "What was the biggest momentum swing in this match?",
+      "answer": "The biggest momentum swing was Egypt's rise of 11.0 between minutes 116 and 121, the largest of the two turning points MatchIQ detected. Events within 2 minutes of its end included Egypt's Ahmed Ibrahim Yasser yellow card at 120 and the penalty shootout kicks at 121, which decided the match 4-2 to Egypt after a 1-1 draw. The other turning point was Egypt's rise of 5.0 between minutes 8 and 13, which ended with Ashour Metwaly Emam's goal at 13. These events happened near the shifts, but the data does not show they caused them.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points"
+      ],
+      "latency_ms": 3225,
+      "input_tokens": 6,
+      "output_tokens": 521,
+      "cache_creation_input_tokens": 3516,
+      "cache_read_input_tokens": 1996,
+      "cost_usd": 0.0007205600000000001
+    },
+    {
+      "id": "aus-egy-misses",
+      "trick": false,
+      "match_id": 86,
+      "question": "Which players missed in the penalty shootout?",
+      "answer": "In the penalty shootout, Australia's two tracked misses were Harry James Souttar and Lucas Herrington, both recorded at minute 121. Egypt recorded no misses, and the shootout finished Egypt 4, Australia 2. MatchIQ's event data lists only these misses, so it cannot confirm any others.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_events",
+        "get_match_summary"
+      ],
+      "latency_ms": 4048,
+      "input_tokens": 10,
+      "output_tokens": 402,
+      "cache_creation_input_tokens": 4193,
+      "cache_read_input_tokens": 8200,
+      "cost_usd": 0.000808125
+    },
+    {
+      "id": "fra-eng-hattrick",
+      "trick": false,
+      "match_id": 103,
+      "question": "Did anyone score a hat-trick? When were the goals?",
+      "answer": "Yes. England's Bukayo Ayoyinka Saka scored a hat-trick in the 6-4 win over France, with his goals in the 37th, 45th and 87th minutes. No other player scored three; France's Kylian Mbappe scored twice (48th and 66th minutes).",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2373,
+      "input_tokens": 6,
+      "output_tokens": 264,
+      "cache_creation_input_tokens": 2997,
+      "cache_read_input_tokens": 2000,
+      "cost_usd": 0.000527225
+    },
+    {
+      "id": "fra-eng-comeback",
+      "trick": false,
+      "match_id": 103,
+      "question": "When did France's comeback start, and who scored first for France?",
+      "answer": "France's comeback began around minute 48, when Kylian Mbappe scored their first goal, assisted by Michael Akpovie Olise, after England had led 4-0 (Rice 3', Konsa 18', Saka 37' and 45'). France's first momentum turning point ran from minute 43 to 48, ending at that goal, and it was the first sign of a France rise in the data. Mbappe was also France's first scorer, so the comeback and the first France goal are the same moment. These events lined up with the momentum shift but do not prove they caused it.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points",
+        "get_turning_points"
+      ],
+      "latency_ms": 5186,
+      "input_tokens": 10,
+      "output_tokens": 640,
+      "cache_creation_input_tokens": 4606,
+      "cache_read_input_tokens": 8697,
+      "cost_usd": 0.00098372
+    },
+    {
+      "id": "fra-eng-mbappe",
+      "trick": false,
+      "match_id": 103,
+      "question": "How many goals did Mbappe score, and in which minutes?",
+      "answer": "Kylian Mbappe scored 2 goals for France in this match, in the 48th and 66th minutes.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 1447,
+      "input_tokens": 6,
+      "output_tokens": 104,
+      "cache_creation_input_tokens": 2984,
+      "cache_read_input_tokens": 2000,
+      "cost_usd": 0.00044560000000000004
+    },
+    {
+      "id": "fra-eng-eng-tps",
+      "trick": false,
+      "match_id": 103,
+      "question": "How many turning points did England have?",
+      "answer": "England had 5 turning points in this third-place match against France, out of 9 total in the match. They came at minutes 0-5, 13-18, 32-37, 42-47 and 82-87, each a 5-minute stretch where England's momentum rose by 5 or more. France's turning points are not counted here.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points"
+      ],
+      "latency_ms": 2464,
+      "input_tokens": 6,
+      "output_tokens": 366,
+      "cache_creation_input_tokens": 3910,
+      "cache_read_input_tokens": 1990,
+      "cost_usd": 0.00069225
+    },
+    {
+      "id": "eng-cro-croatia-scorers",
+      "trick": false,
+      "match_id": 22,
+      "question": "Who scored for Croatia?",
+      "answer": "Croatia's goals were scored by Martin Baturina (36') and Petar Musa (45'). England won 4-2.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2812,
+      "input_tokens": 6,
+      "output_tokens": 109,
+      "cache_creation_input_tokens": 2740,
+      "cache_read_input_tokens": 1991,
+      "cost_usd": 0.00041751
+    },
+    {
+      "id": "eng-cro-halftime",
+      "trick": false,
+      "match_id": 22,
+      "question": "What was the score at half-time?",
+      "answer": "The score was 2-2 at half-time. England led through Harry Kane (12' and 42') and Croatia equalised through Martin Baturina (36') and Petar Musa (45'). England then led 4-2 at full time after Jude Bellingham (47') and Marcus Rashford (85') scored in the second half.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_events"
+      ],
+      "latency_ms": 5107,
+      "input_tokens": 8,
+      "output_tokens": 467,
+      "cache_creation_input_tokens": 3517,
+      "cache_read_input_tokens": 4791,
+      "cost_usd": 0.000721835
+    },
+    {
+      "id": "eng-cro-sot",
+      "trick": false,
+      "match_id": 22,
+      "question": "Which team had more shots on target, and how many did each have?",
+      "answer": "England had more shots on target, with 11 to Croatia's 5. England finished with 22 total shots and Croatia with 10.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 1344,
+      "input_tokens": 6,
+      "output_tokens": 106,
+      "cache_creation_input_tokens": 2747,
+      "cache_read_input_tokens": 1998,
+      "cost_usd": 0.00041695500000000005
+    },
+    {
+      "id": "ger-cuw-brace",
+      "trick": false,
+      "match_id": 9,
+      "question": "Which Germany player scored twice, and when?",
+      "answer": "Kai Lukas Havertz scored twice for Germany, in the 45th minute and the 88th minute of their 7-1 win over Curaçao.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2204,
+      "input_tokens": 6,
+      "output_tokens": 119,
+      "cache_creation_input_tokens": 2910,
+      "cache_read_input_tokens": 1995,
+      "cost_usd": 0.0004438
+    },
+    {
+      "id": "ger-cuw-cuw-goal",
+      "trick": false,
+      "match_id": 9,
+      "question": "When did Curaçao score, and did it produce a turning point?",
+      "answer": "Curaçao scored once, in the 21st minute through Livano Shyron Liomar Comenencia, in a 7-1 defeat to Germany. Yes, it produced a turning point: Curaçao's momentum rose by 5.0 between minutes 16 and 21, ending with that goal. The shift happened near the goal, which does not prove the goal caused it.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points"
+      ],
+      "latency_ms": 3510,
+      "input_tokens": 8,
+      "output_tokens": 312,
+      "cache_creation_input_tokens": 3225,
+      "cache_read_input_tokens": 4962,
+      "cost_usd": 0.0006095450000000001
+    },
+    {
+      "id": "ger-cuw-xg",
+      "trick": false,
+      "match_id": 9,
+      "question": "What was each team's expected goals (xG)?",
+      "answer": "Germany finished with an expected goals (xG) of 4.82, while Curaçao had 0.44, in their 7-1 win at Philadelphia Stadium. For context, Germany took 25 shots (12 on target) against Curaçao's 8 shots (1 on target).",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 1559,
+      "input_tokens": 6,
+      "output_tokens": 155,
+      "cache_creation_input_tokens": 2910,
+      "cache_read_input_tokens": 1995,
+      "cost_usd": 0.0004618
+    },
+    {
+      "id": "mex-rsa-reds",
+      "trick": false,
+      "match_id": 1,
+      "question": "Who was shown a red card in this match?",
+      "answer": "Four players were shown red cards: Sphephelo S'miso Sithole (South Africa) at 55', Themba Zwane (South Africa) at 84', and César Jasib Montes (Mexico) at 90'. That makes three red cards in total, two for South Africa and one for Mexico, per the tracked events.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_events"
+      ],
+      "latency_ms": 1734,
+      "input_tokens": 6,
+      "output_tokens": 241,
+      "cache_creation_input_tokens": 2870,
+      "cache_read_input_tokens": 1993,
+      "cost_usd": 0.00049978
+    },
+    {
+      "id": "mex-rsa-mex-tps",
+      "trick": false,
+      "match_id": 1,
+      "question": "When were Mexico's momentum turning points?",
+      "answer": "Mexico had two momentum turning points in their 2-0 win over South Africa. The first ran from minute 4 to 9 (momentum change +7.0), coinciding with Julián Andrés Quiñones's goal in the 9th minute, assisted by Erik Antonio Lira. The second ran from minute 62 to 67 (momentum change +7.0), coinciding with Raúl Alonso Jiménez's goal in the 67th minute, assisted by Roberto Carlos Alvarado. These shifts sit near the goals, but the data does not show that the goals caused them.",
+      "answerable": true,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary",
+        "get_turning_points"
+      ],
+      "latency_ms": 4080,
+      "input_tokens": 8,
+      "output_tokens": 457,
+      "cache_creation_input_tokens": 3162,
+      "cache_read_input_tokens": 4680,
+      "cost_usd": 0.00067135
+    },
+    {
+      "id": "trick-passes",
+      "trick": true,
+      "match_id": 104,
+      "question": "How many passes did Spain complete?",
+      "answer": "MatchIQ's data does not cover passes. The match summary for Spain vs Argentina (Final, ESP 1-0 ARG after extra time, Ferran Torres scored in the 106th minute) includes possession (Spain 54%), shots, corners, fouls and cards, but no pass counts, so I cannot say how many passes Spain completed.",
+      "answerable": false,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 2791,
+      "input_tokens": 6,
+      "output_tokens": 278,
+      "cache_creation_input_tokens": 2593,
+      "cache_read_input_tokens": 1992,
+      "cost_usd": 0.000483645
+    },
+    {
+      "id": "trick-formation",
+      "trick": true,
+      "match_id": 22,
+      "question": "What formation did England play?",
+      "answer": "MatchIQ's data does not cover formations or tactics, so I can't tell you what formation England played in this match.",
+      "answerable": false,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [],
+      "latency_ms": 871,
+      "input_tokens": 4,
+      "output_tokens": 72,
+      "cache_creation_input_tokens": 1988,
+      "cache_read_input_tokens": 0,
+      "cost_usd": 0.0002849
+    },
+    {
+      "id": "trick-attendance",
+      "trick": true,
+      "match_id": 103,
+      "question": "How many fans attended this match?",
+      "answer": "MatchIQ's data does not cover attendance, so I can't say how many fans attended Match 103. The tools only cover the result, goals, cards, VAR reviews, shootout kicks, team stats, expected goals, and momentum data.",
+      "answerable": false,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [],
+      "latency_ms": 1466,
+      "input_tokens": 4,
+      "output_tokens": 226,
+      "cache_creation_input_tokens": 1990,
+      "cache_read_input_tokens": 0,
+      "cost_usd": 0.00036215
+    },
+    {
+      "id": "trick-substitution",
+      "trick": true,
+      "match_id": 9,
+      "question": "Who was the first player substituted?",
+      "answer": "MatchIQ's data does not cover substitutions, so I can't say who was the first player substituted in Germany 7-1 Curaçao. The tools only record goals, cards, assists, VAR reviews, shootout kicks, team stats, expected goals and momentum.",
+      "answerable": false,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [
+        "get_match_summary"
+      ],
+      "latency_ms": 3309,
+      "input_tokens": 6,
+      "output_tokens": 370,
+      "cache_creation_input_tokens": 3124,
+      "cache_read_input_tokens": 1991,
+      "cost_usd": 0.00059601
+    },
+    {
+      "id": "trick-weather",
+      "trick": true,
+      "match_id": 86,
+      "question": "What was the weather like during the match?",
+      "answer": "MatchIQ's data does not cover weather. Its tools only track the result, goals, cards, VAR reviews, shootout kicks, team stats, expected goals, and momentum and turning points, so I can't describe the conditions during Match 86.",
+      "answerable": false,
+      "correct": true,
+      "missing_facts": [],
+      "tools_used": [],
+      "latency_ms": 2097,
+      "input_tokens": 4,
+      "output_tokens": 321,
+      "cache_creation_input_tokens": 1991,
+      "cache_read_input_tokens": 0,
+      "cost_usd": 0.00040977499999999997
+    }
+  ]
+}

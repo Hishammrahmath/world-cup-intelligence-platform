@@ -131,7 +131,8 @@ def main() -> int:
     print(f"Grounded accuracy:      {summary['grounded_accuracy']} = {summary['grounded_accuracy_pct']}%")
     print(f"Correct refusals:       {summary['refusal_accuracy']} = {summary['refusal_accuracy_pct']}%")
     print(f"Average latency:        {summary['avg_latency_ms']} ms (median {summary['median_latency_ms']} ms)")
-    print(f"Average cost/question:  ${summary['avg_cost_usd']:.6f}  (total ${summary['total_cost_usd']:.6f})")
+    avg_cost = "n/a" if summary["avg_cost_usd"] is None else f"${summary['avg_cost_usd']:.6f}"
+    print(f"Average cost/question:  {avg_cost}  (total ${summary['total_cost_usd']:.6f})")
     print(f"Average tokens:         {summary['avg_input_tokens']} in / {summary['avg_output_tokens']} out")
     print(f"Errors:                 {summary['errors']}")
 
