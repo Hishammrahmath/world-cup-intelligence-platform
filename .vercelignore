@@ -1,4 +1,5 @@
-# Only the API is deployed from the repo root; the site is its own project (root: frontend).
+# Read by every Vercel project in this repo, including the site's git builds,
+# so never ignore frontend/ itself here, only its build output.
 .env
 .env.*
 **/.env
@@ -8,7 +9,8 @@
 **/.venv
 **/__pycache__
 **/.pytest_cache
-frontend
+frontend/node_modules
+frontend/.next
 evals
 docs
 backend/tests
