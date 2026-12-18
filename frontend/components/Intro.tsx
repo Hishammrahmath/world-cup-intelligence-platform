@@ -42,10 +42,20 @@ export default function Intro() {
     <section className="intro" aria-labelledby="intro-title">
       <div className="introInner">
         <h1 id="intro-title" className="introMark">
-          <span className="introMatch">
-            Match<b>IQ</b>
-          </span>{" "}
-          <span className="introAi">AI</span>
+          <span className="srOnly">MatchIQ AI</span>
+          {/* "AI" opens up: the A becomes an a and M, t, c, h and Q unfold to spell MatchIQ. */}
+          <span className="introWord" aria-hidden="true">
+            <span className="introGone">M</span>
+            <span className="introA">
+              <span className="introLower">a</span>
+              <span className="introUpper">A</span>
+            </span>
+            <span className="introGone">t</span>
+            <span className="introGone">c</span>
+            <span className="introGone">h</span>
+            <b className="introI">I</b>
+            <b className="introGone">Q</b>
+          </span>
         </h1>
         <p className="introLead">
           Every match of the FIFA World Cup 2026, explained by momentum. MatchIQ AI scores each minute from goals,
